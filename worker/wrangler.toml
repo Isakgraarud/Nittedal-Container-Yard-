@@ -1,0 +1,24 @@
+name = "nittedallagelog-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET → set via: wrangler secret put <NAME>
+ALLOWED_ORIGIN = "https://nittedallagelog.pages.dev"
+REDIRECT_URI = "https://nittedallagelog-worker.YOUR_ACCOUNT.workers.dev/auth/callback"
+R2_PUBLIC_BASE_URL = "https://images.nittedallagelog.no"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nittedallagelog-db"
+database_id = "REPLACE_WITH_D1_ID"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "nittedallagelog-images"
+
+[dev]
+port = 8787
+local_protocol = "http"
